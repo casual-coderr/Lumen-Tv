@@ -1,0 +1,12 @@
+# Extra categories shown as tabs, built from the playlist you load. None are set by default.
+#
+# [Name] starts a category. Each line below it is either
+#   a tvg-id          matched exactly against the channel's tvg-id
+#   ~keyword          matched anywhere in the channel name (case-insensitive)
+# Lines starting with # are comments. For example:
+#
+# [Sports HD]
+# ~sports hd
+#
+# To keep your own categories out of git, put them in assets/collections.local.txt.
+# examples/collections-languages.txt has ready-made language sections you can copy from.

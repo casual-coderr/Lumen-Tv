@@ -1,0 +1,62 @@
+plugins {
+    id 'com.android.application' version '8.7.2'
+}
+
+// Release signing comes from the environment so no key or password is ever in the repository.
+def keystore = System.getenv('LUMEN_KEYSTORE')
+
+android {
+    namespace 'app.lumentv'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'app.lumentv'
+        minSdk 26
+        // 28 keeps plain-HTTP streams and sideloaded boxes behaving; a Play Store release needs a newer target.
+        targetSdk 28
+        versionCode((System.getenv('LUMEN_VERSION_CODE') ?: '1') as int)
+        versionName(System.getenv('LUMEN_VERSION_NAME') ?: '1.0')
+    }
+
+    // The project keeps a flat layout instead of app/src/main.
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['src']
+            res.srcDirs = ['res']
+            assets.srcDirs = ['assets']
+        }
+    }
+
+    signingConfigs {
+        if (keystore) {
+            release {
+                storeFile file(keystore)
+                storePassword System.getenv('LUMEN_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('LUMEN_KEY_ALIAS')
+                keyPassword System.getenv('LUMEN_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keystore) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        disable 'ExpiredTargetSdkVersion'
+    }
+}
+
+dependencies {
+    implementation 'androidx.media3:media3-exoplayer:1.4.1'
+    implementation 'androidx.media3:media3-exoplayer-hls:1.4.1'
+}

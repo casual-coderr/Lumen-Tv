@@ -1,0 +1,15 @@
+# Category tabs shown after "All Channels" and the extra categories (like Tamil), in this order.
+# Names come from the playlist's group-title (iptv-org uses a fixed set and joins several with ";").
+# A tab only appears if the playlist has channels in it. Everything else stays reachable through
+# All Channels and Search. Delete this file to show every category instead.
+
+News
+Sports
+Movies
+Series
+Entertainment
+Comedy
+Music
+Kids
+Documentary
+Religious

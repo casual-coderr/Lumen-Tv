@@ -1,0 +1,13 @@
+Lumen includes the following third-party work.
+
+Outfit font
+  Copyright 2021 The Outfit Project Authors
+  SIL Open Font License 1.1, see Outfit-OFL.txt
+
+AndroidX Media3 (ExoPlayer) and AndroidX Annotation
+  Copyright The Android Open Source Project
+  Apache License 2.0, see Apache-2.0.txt
+
+Guava and failureaccess
+  Copyright The Guava Authors
+  Apache License 2.0, see Apache-2.0.txt
